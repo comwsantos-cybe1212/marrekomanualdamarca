@@ -422,6 +422,9 @@ input[type=range]{accent-color:var(--p);width:min(320px,100%);height:44px}
 .tile small{display:block;padding:0 14px 12px;font-size:13px;color:var(--mute)}
 .zipb{border:2px solid var(--k);background:var(--k);color:var(--y);border-radius:999px;padding:10px 18px;font:700 14px Gilroy,Arial,sans-serif;min-height:44px}
 .zipb.alt{background:transparent;color:var(--k)}
+#baixar .fbs{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
+#baixar .fb{border:1.5px solid #E2DCCD;background:transparent;color:var(--k);border-radius:999px;padding:6px 12px;font:700 12px Gilroy,Arial,sans-serif;min-height:34px}
+#baixar .fb:hover{background:var(--k);color:var(--y);border-color:var(--k)}
 #kit{margin-top:40px;font-size:17px;padding:14px 26px}
 </style>
 <section id="baixar"><div class="wrap">
@@ -430,7 +433,7 @@ input[type=range]{accent-color:var(--p);width:min(320px,100%);height:44px}
 <p style="margin-top:16px;max-width:640px">Todos os arquivos em PNG, prontos para posts, propostas e materiais impressos. Toque em um item para baixar, ou baixe o grupo inteiro em .zip.</p>
 <div class="grp"><h3>Logo completo <button class="zipb alt" data-z="logos">Baixar todos (.zip)</button></h3><div class="tiles" id="tLogos"></div></div>
 <div class="grp"><h3>Ícone da marca <button class="zipb alt" data-z="icone">Baixar todos (.zip)</button></h3><div class="tiles" id="tIcone"></div></div>
-<div class="grp"><h3>O marreco em todas as posições <button class="zipb alt" data-z="poses">Baixar todos (.zip)</button></h3><div class="tiles" id="tPoses"></div><h3 style="margin-top:28px">Animação do marreco olhando para os lados <button class="zipb alt" data-z="anim">Baixar todas (.zip)</button></h3><div class="tiles" id="tAnim"></div></div>
+<div class="grp"><h3>O marreco em todas as posições <button class="zipb alt" data-z="poses">Baixar todos (.zip)</button></h3><div class="tiles" id="tPoses"></div><h3 style="margin-top:28px">Animações do marreco <button class="zipb alt" data-z="anim">Baixar todas (.zip)</button></h3><div class="tiles" id="tAnim"></div></div>
 <div class="grp"><h3>Ícones de serviço <button class="zipb alt" data-z="icons">Baixar os 17 ícones (.zip)</button></h3><p style="color:var(--mute)">Cada ícone também pode ser baixado sozinho na seção Personagem e ícones.</p></div>
 <button class="zipb" id="kit">↓ Baixar o kit completo da marca (.zip)</button>
 <p id="dlState" role="status" style="margin-top:12px;font-size:15px"></p>
@@ -594,7 +597,7 @@ const easeB=p=>{const c=1.4,c3=c+1;return 1+c3*(p-1)**3+c*(p-1)**2};
 const cl=x=>Math.max(0,Math.min(1,x));
 const mix=(from,to,u)=>{const A=PZ[from],B=PZ[to],piv=B.px!==undefined?B:A.px!==undefined?A:{px:113,py:121.4};const e=easeB(cl(u/.45)),fo=u>=.06?B.f:A.f,fs=B.f?.86+.14*easeB(cl(u/.35)):1;
  return{a:A.a+(B.a-A.a)*e,px:piv.px,py:piv.py,f:fo,fs,blink:0}};
-const stateAt=t=>{t=((t%TLEN)+TLEN)%TLEN;let acc=0;for(let i=0;i<TL.length;i++){const [k,d]=TL[i];if(t<acc+d){const u=t-acc,prev=TL[(i+TL.length-1)%TL.length][0],st=mix(prev,k,u);if(k==='side'&&u>.6&&u<.74)st.blink=1;return st}acc+=d}return mix('side','side',1)};
+const stateAt=(t,tl=TL)=>{const len=tl.reduce((x,y)=>x+y[1],0);t=((t%len)+len)%len;let acc=0;for(let i=0;i<tl.length;i++){const [k,d]=tl[i];if(t<acc+d){const u=t-acc,prev=tl[(i+tl.length-1)%tl.length][0],st=mix(prev,k,u);if(k==='side'&&u>.6&&u<.74)st.blink=1;return st}acc+=d}return mix('side','side',1)};
 const applyState=(svg,st)=>{const r=svg.querySelector('.hrot'),hp=svg.querySelector('.hpoly'),hs=svg.querySelector('.hs'),hf=svg.querySelector('.hf');
  r.setAttribute('transform',`rotate(${st.a.toFixed(3)} ${st.px} ${st.py})`);
  const tb=Math.tan(st.a*.215*Math.PI/180),yA=x=>(st.py+(x-st.px)*tb).toFixed(3);
@@ -602,7 +605,7 @@ const applyState=(svg,st)=>{const r=svg.querySelector('.hrot'),hp=svg.querySelec
  hs.setAttribute('opacity',st.f>.999?0:1);hf.setAttribute('opacity',st.f.toFixed(3));
  const sc=st.fs??1;hf.setAttribute('transform',`translate(${113*(1-sc)} ${121*(1-sc)}) scale(${sc})`);
  svg.querySelectorAll('.eye').forEach(e=>{const [cx,cy]=e.dataset.c.split(' ').map(Number),k=st.blink?.12:1;e.setAttribute('transform',k===1?'':`translate(0 ${cy*(1-k)}) scale(1 ${k})`)})};
-window.__petAt=t=>applyState(pet,stateAt(t));
+window.__petAt=(t,tl)=>applyState(pet,stateAt(t,tl));
 $('#poses').innerHTML=poses.map(([k,t])=>`<button data-k="${k}" aria-pressed="false">${t}</button>`).join('')+'<button data-k="auto" aria-pressed="true">❚❚ Pausar</button>';
 let auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),tOff=0,raf=0,vis=false,manual=null;
 const loop=now=>{raf=0;if(!vis)return;if(auto){applyState(pet,stateAt((now-t0)/1000+tOff))}else if(manual){const u=(now-manual.s)/1000;const st=mix(manual.from,manual.to,u);if(manual.blink&&u>.1&&u<.24)st.blink=1;applyState(pet,st);if(u>.8){manual=null;return}}else return;raf=requestAnimationFrame(loop)};
@@ -635,7 +638,8 @@ const logoPng=async([id,,bg,ink,circ])=>{await document.fonts.load('700 100px Gi
 const iconV=[['rosa','Rosa',P],['preto','Preto',K],['todo-branco','Todo branco','m'+W],['todo-preto','Todo preto','m'+K]];
 const iconSvg=c=>c[0]==='m'?duckMono(c.slice(1)):duck(c,W);
 let pN=0;const poseSvg=k=>{const c=pet.cloneNode(true),id='p'+(pN++);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>{e.id=e.id+id});c.innerHTML=c.innerHTML.replace(/url\(#(petc|hclip)\)/g,(m,g)=>`url(#${g}${id})`);applyState(c,mix(k,k,5));return c};
-const animV=[['marreko-pato-animado.mp4','Vídeo MP4','Fundo amarelo · 1080 px'],['marreko-pato-animado.gif','GIF','Fundo amarelo · 540 px'],['marreko-pato-animado-transparente.webm','Vídeo WebM','Fundo transparente · 1080 px']];
+const animA=[['animado','Completa','Todas as posições · 7 s'],['cima','Só para cima','2,6 s'],['frente','Só de frente','2,6 s'],['baixo','Só para baixo','2,6 s']],animF=[['mp4','MP4',n=>`marreko-pato-${n}.mp4`],['gif','GIF',n=>`marreko-pato-${n}.gif`],['webm','WebM transparente',n=>`marreko-pato-${n}-transparente.webm`]];
+const animV=animA.flatMap(([n])=>animF.map(([,,fn])=>[fn(n)]));
 const files={
  logos:()=>logoV.map(v=>[`marreko-logo-${v[0]}.png`,()=>logoPng(v)]),
  icone:()=>iconV.map(([id,,c])=>[`marreko-icone-${id}.png`,()=>svgPng(iconSvg(c),1024)]),
@@ -663,8 +667,8 @@ const checker='repeating-conic-gradient(#EFEAE0 0 25%,#fff 0 50%) 0 0/16px 16px'
 $('#tLogos').innerHTML=logoV.map((v,i)=>tile([`<span class="lk" style="color:${v[3]}">Marrek${logoIcon(v)}</span>`,v[2]||(v[3]===W?checkerD:checker)],v[1],'PNG em alta resolução',`data-g="logos" data-i="${i}"`)).join('');
 $('#tIcone').innerHTML=iconV.map(([id,t,c],i)=>tile([iconSvg(c).replace('<svg','<svg class="pp"'),c==='m'+W?checkerD:c==='m'+K?checker:''],t,'PNG · 1024 px',`data-g="icone" data-i="${i}"`)).join('');
 $('#tPoses').innerHTML=poses.map(([k,t],i)=>{const sv=poseSvg(k);sv.setAttribute('class','pp');return tile([sv.outerHTML,''],t,'PNG · 1024 px',`data-g="poses" data-i="${i}"`)}).join('');
-$('#tAnim').innerHTML=animV.map(([f,t,sub],i)=>tile([i===1?`<img src="anim/${f}" alt="" style="height:100px;border-radius:50%">`:`<video src="anim/${f}" muted loop autoplay playsinline style="height:100px;border-radius:50%"></video>`,i===2?checker:Y],t,sub,`data-g="anim" data-i="${i}"`)).join('');
-$('#baixar').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t){const [n,mk]=files[t.dataset.g]()[+t.dataset.i];return one(n,mk)}
+$('#tAnim').innerHTML=animA.map(([n,t,sub],i)=>`<div class="tile" style="cursor:default"><span class="pv" style="background:${Y}"><img src="anim/marreko-pato-${n}.gif" alt="" style="height:100px;border-radius:50%" loading="lazy"></span><b>${t}</b><small>${sub}</small><span class="fbs">${animF.map(([,f],j)=>`<button class="fb" data-g="anim" data-i="${i*3+j}">${f}</button>`).join('')}</span></div>`).join('');
+$('#baixar').addEventListener('click',e=>{const t=e.target.closest('button.tile,button.fb');if(t){const [n,mk]=files[t.dataset.g]()[+t.dataset.i];return one(n,mk)}
  const z=e.target.closest('[data-z]');if(z)return zipOf([z.dataset.z],`marreko-${z.dataset.z}.zip`);if(e.target.closest('#kit'))zipOf(['logos','icone','poses','anim','icons'],'marreko-kit-da-marca.zip')});
 $('#icgrid').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const c=b.closest('.ic'),n=c.dataset.n,sv=c.querySelector('svg');
  if(b.dataset.a==='png')return one(`marreko-icone-${n}.png`,()=>svgPng(sv,512));

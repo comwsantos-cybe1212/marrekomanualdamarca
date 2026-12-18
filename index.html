@@ -22,7 +22,7 @@ h3{font-size:22px;line-height:1.15;font-weight:700}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
 section{padding:clamp(64px,9vw,120px) 0}
 .lk{display:inline-flex;align-items:baseline;line-height:1;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
-.lk svg{width:.56em;height:.56em;margin-left:.062em;flex:none;position:relative;top:.117em}
+.lk svg{width:.56em;height:.56em;margin-left:.062em;flex:none;position:relative;top:.03em}
 .card{border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:10px}
 .grid{display:grid;gap:20px}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
@@ -673,7 +673,7 @@ const logoIcon=(v)=>v[4]==='mono'?duckMono(v[3]):duck(v[4],W);
 const logoPng=async([id,,bg,ink,circ])=>{await document.fonts.load('700 100px Gilroy');const F=400,pad=200,c=document.createElement('canvas'),x=c.getContext('2d');
  const setF=()=>{x.font=`700 ${F}px Gilroy`;try{x.letterSpacing=(-.02*F)+'px'}catch{}};setF();const tw=x.measureText('Marrek').width,iS=.56*F;
  c.width=Math.ceil(pad*2+tw+.062*F+iS);c.height=Math.ceil(pad*2+F);setF();if(bg){x.fillStyle=bg;x.fillRect(0,0,c.width,c.height)}
- x.fillStyle=ink;x.textBaseline='alphabetic';x.fillText('Marrek',pad,pad+.773*F);const img=await svgImg(circ==='mono'?duckMono(ink):duck(circ,W),iS*2,iS*2);x.drawImage(img,pad+tw+.062*F,pad+.33*F,iS,iS);return toBlob(c)};
+ x.fillStyle=ink;x.textBaseline='alphabetic';x.fillText('Marrek',pad,pad+.773*F);const img=await svgImg(circ==='mono'?duckMono(ink):duck(circ,W),iS*2,iS*2);x.drawImage(img,pad+tw+.062*F,pad+.243*F,iS,iS);return toBlob(c)};
 const iconV=[['rosa','Rosa',P],['preto','Preto',K],['todo-branco','Todo branco','m'+W],['todo-preto','Todo preto','m'+K]];
 const iconSvg=c=>c[0]==='m'?duckMono(c.slice(1)):duck(c,W);
 let pN=0;const poseSvg=k=>{const c=pet.cloneNode(true),id='p'+(pN++);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>{e.id=e.id+id});c.innerHTML=c.innerHTML.replace(/url\(#(petc|hclip)\)/g,(m,g)=>`url(#${g}${id})`);applyState(c,mix(k,k,5));return c};

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual da marca Marreko</title>
+<meta name="claude:search" content="Manual da marca interativo da Marreko, com logo, ícone do marreco, construção geométrica, paleta de cores, tipografia, usos incorretos, tom de voz e aplicações. Página amarela, rosa e preta com navegação por seções, cores que copiam o código com um clique, troca de fundos do logo e ícone em tamanhos ajustáveis. Também chamado de guia de identidade visual ou brandbook.">
+<style>
+@font-face{font-family:Gilroy;src:url(fonts/Gilroy-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Gilroy;src:url(fonts/Gilroy-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Gilroy;src:url(fonts/Gilroy-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Gilroy;src:url(fonts/Gilroy-Heavy.woff2) format('woff2');font-weight:800;font-display:swap}
+:root{color-scheme:light;--y:#FFE500;--p:#FF2D87;--k:#000;--c:#FAF6EC;--w:#fff;--mute:#5E5A52}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--c);color:var(--k);font:500 17px/1.55 Gilroy,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h2{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.02em}
+h3{font-size:22px;line-height:1.15;font-weight:700}
+.eb{font-size:14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--p);margin-bottom:12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+section{padding:clamp(64px,9vw,120px) 0}
+.lk{display:inline-flex;align-items:flex-start;line-height:1;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.lk svg{width:.56em;height:.56em;margin-top:.33em;margin-left:.062em;flex:none}
+.card{border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.grid{display:grid;gap:20px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--p);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:var(--k);color:var(--w)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+nav .lk{font-size:26px;color:var(--p)}
+.nb{flex:none;width:44px;height:44px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.nb svg{width:22px;height:22px}
+#burger{background:var(--y);flex-direction:column;gap:4px}
+#burger span{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--k)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#sbar{position:relative;margin-left:auto;flex:0 1 280px}
+#sbtn{display:none;background:#262626;color:var(--y)}
+.qbox{display:flex;align-items:center;gap:10px;background:#1C1C1C;border:2px solid #333;border-radius:999px;padding:0 14px;height:44px}
+.qbox:focus-within{border-color:var(--y)}
+.qbox svg{width:18px;height:18px;color:var(--y);flex:none}
+#q{flex:1;width:100%;background:transparent;border:0;color:var(--w);font:500 16px Gilroy,Arial,sans-serif;height:40px;outline:0;color-scheme:dark}
+#sres{position:absolute;top:52px;right:0;width:min(460px,92vw);max-height:70vh;overflow-y:auto;background:var(--k);border:2px solid #333;border-radius:20px;padding:8px 16px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+#slist,#mlist{list-style:none;margin:0;padding:0}
+#slist a,#mlist a{display:flex;align-items:baseline;gap:14px;padding:12px 4px;border-bottom:1px solid #262626;color:var(--w);text-decoration:none;font-size:19px;font-weight:700;line-height:1.2}
+#slist li:last-child a{border:0}
+#slist a b,#mlist a b{font-size:12px;color:var(--p);width:22px;flex:none}
+#slist a small{display:block;font-size:14px;font-weight:500;color:#A8A39A;margin-top:4px}
+#slist mark{background:var(--y);color:var(--k);border-radius:3px;padding:0 2px}
+#slist a:hover,#mlist a:hover,#slist a:focus-visible,#mlist a:focus-visible,#mlist a.at{color:var(--y)}
+#mnone{color:#A8A39A;padding:12px 4px;margin:0}
+#shade{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+#menu{position:fixed;top:0;right:0;bottom:0;z-index:31;width:min(380px,86vw);background:var(--k);color:var(--w);overflow-y:auto;padding:16px 24px 32px;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+body.open #menu{transform:none;visibility:visible}
+body.open #shade{opacity:1;pointer-events:auto}
+.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mhead p{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--y)}
+#mclose{background:var(--y);color:var(--k);font-size:22px}
+.mvol{display:none;align-items:center;gap:12px;margin-top:24px;color:#D9D5CC}
+#vol2{flex:1;accent-color:var(--y);height:44px}
+@media(max-width:700px){
+ #sbar{flex:none;position:static}
+ #sbtn{display:flex}
+ #sbar .qbox{display:none;position:absolute;left:12px;right:12px;top:68px;background:#1C1C1C;z-index:2}
+ nav.srch #sbar .qbox{display:flex}
+ #sres{left:12px;right:12px;width:auto;top:120px}
+ #vol{display:none}
+ .mvol{display:flex}
+}
+@media(max-width:400px){nav .wrap{gap:6px}nav .lk{font-size:22px}}
+nav .lk{flex:none}
+#vol{flex:none;width:110px;height:44px;accent-color:var(--y)}
+@media(max-width:600px){#vol{width:72px}nav .wrap{gap:10px}}
+#q{color-scheme:dark}
+#snd{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#262626;color:var(--y);display:flex;align-items:center;justify-content:center}
+#snd[aria-pressed=false]{color:#8a857c}
+#snd svg{width:22px;height:22px}
+</style>
+<nav aria-label="Seções do manual"><div class="wrap"><span class="lk" id="navLogo">Marrek</span><div id="sbar"><button id="sbtn" class="nb" aria-label="Buscar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m16.5 16.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><div class="qbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m16.5 16.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><label class="sr" for="q">Buscar no manual</label><input id="q" type="search" placeholder="Buscar no manual" autocomplete="off"></div><div id="sres" hidden><ol id="slist"></ol><p id="mnone" hidden>Nada encontrado.</p></div></div><button id="snd" class="nb" aria-pressed="true" aria-label="Som do pato ligado" title="Som do pato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="M16 9l6 6M22 9l-6 6" style="display:none"/></svg></button><input type="range" id="vol" min="0" max="100" value="45" aria-label="Volume do quack"><button id="burger" class="nb" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span><span></span></button></div></nav>
+<div id="shade"></div><aside id="menu" aria-label="Menu"><div class="mhead"><p>MENU</p><button id="mclose" class="nb" aria-label="Fechar menu">✕</button></div><ol id="mlist"></ol><label class="mvol">Volume do quack <input type="range" id="vol2" min="0" max="100" value="45"></label></aside>
+
+<style>
+#topo{background:var(--y);min-height:calc(100vh - 60px);display:flex;padding:48px 0}
+#topo .wrap{display:flex;flex-direction:column;justify-content:space-between;gap:48px;width:100%}
+#topo .big{font-size:clamp(84px,17vw,280px);color:var(--p)}
+#topo .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+#topo .row p:first-child{font-size:22px;font-weight:700}
+#topo .row p:last-child{text-align:right;max-width:340px}
+#hiDuck svg{transition:transform .35s cubic-bezier(.3,1.6,.6,1)}
+#hiDuck:hover svg{transform:rotate(-8deg) scale(1.06)}
+#hiDuck{cursor:pointer}
+#hiDuck:not(.go) .ch,#hiDuck:not(.go) svg{opacity:0}
+#hiDuck.go .ch{display:inline-block;animation:type .35s ease-out backwards}
+#hiDuck .ch{display:inline-block}
+#hiDuck svg{transform-origin:50% 60%}
+#hiDuck.go svg{animation:pop .7s cubic-bezier(.3,1.7,.5,1) 1.45s backwards}
+@keyframes type{from{opacity:0;transform:translateY(.12em)}}
+@keyframes pop{0%{transform:scale(0) rotate(-30deg)}100%{transform:none}}
+</style>
+<header id="topo"><div class="wrap">
+<p class="eb" style="color:var(--k);font-weight:500">Manual da marca · 2026</p>
+<h1 class="lk big" id="hiDuck" aria-label="Marreko"><span class="ch" aria-hidden="true" style="animation-delay:0.25s">M</span><span class="ch" aria-hidden="true" style="animation-delay:0.39s">a</span><span class="ch" aria-hidden="true" style="animation-delay:0.53s">r</span><span class="ch" aria-hidden="true" style="animation-delay:0.67s">r</span><span class="ch" aria-hidden="true" style="animation-delay:0.81s">e</span><span class="ch" aria-hidden="true" style="animation-delay:0.95s">k</span></h1>
+<div class="row"><p>Soluções digitais</p><p>Sites, landing pages e Instagram para pequenos negócios</p></div>
+</div></header>
+
+<section id="essencia"><div class="wrap">
+<p class="eb">Essência</p>
+<h2 class="rv">A gente faz barulho<br>pela sua marca.</h2>
+<div class="grid rv" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:40px">
+<div class="card" style="background:var(--y)"><p class="eb" style="color:var(--k);margin:0">O que fazemos</p><h3>Sites, landing pages e Instagram</h3><p>Presença digital bonita e que funciona, para quem está crescendo.</p></div>
+<div class="card" style="background:var(--p)"><p class="eb" style="color:var(--k);margin:0">Para quem</p><h3>Pequenas e médias empresas</h3><p>Lojas, restaurantes, profissionais liberais e negócios locais.</p></div>
+<div class="card" style="background:var(--k);color:var(--w)"><p class="eb" style="color:var(--y);margin:0">Como somos</p><h3>Próximos, criativos e diretos</h3><p>Falamos simples, sem jargão, e mostramos resultado.</p></div>
+</div>
+</div></section>
+
+<style>
+#logo{background:var(--y);text-align:center}
+#logo .lk{font-size:clamp(64px,13vw,220px);color:var(--p);margin:40px 0 20px}
+#logo .tag{letter-spacing:.5em;font-size:14px}
+#logo .txt{max-width:640px;margin:40px auto 0}
+</style>
+<section id="logo"><div class="wrap">
+<p class="eb" style="color:var(--k)">O logo</p>
+<div class="lk rv" data-logo>Marrek</div>
+<p class="tag">SOLUÇÕES DIGITAIS</p>
+<p class="txt">O nome escrito em Gilroy Bold, com o “o” final desenhado como um marreco. É a versão principal: use-a sempre que houver espaço.</p>
+</div></section>
+
+<section id="anatomia"><div class="wrap">
+<p class="eb">Anatomia do logo</p>
+<h2 class="rv">Cada detalhe conta a história.</h2>
+<div style="text-align:center;margin:48px 0"><span class="lk rv" data-logo style="font-size:clamp(56px,10vw,170px);color:var(--p)">Marrek</span></div>
+<div class="grid rv" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
+<div class="card" style="background:var(--w)"><p class="eb" style="margin:0">01 · O M</p><p>O M maiúsculo repete o desenho da frente do bico, onde ele encontra as penas.</p></div>
+<div class="card" style="background:var(--w)"><p class="eb" style="margin:0">02 · O marreco</p><p>O “o” vira o personagem da marca: geométrico, simpático e olhando para o nome.</p></div>
+<div class="card" style="background:var(--w)"><p class="eb" style="margin:0">03 · A letra</p><p>Gilroy Bold, geométrica e redonda, combina com as formas do pato.</p></div>
+</div>
+</div></section>
+
+
+<style>
+#icone{background:var(--w)}
+#icone .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(32px,6vw,80px);align-items:center}
+#iconStage{aspect-ratio:1;border-radius:24px;background:var(--c);display:flex;align-items:center;justify-content:center}
+#iconStage svg{transition:width .25s,height .25s}
+.ctl{display:flex;align-items:center;gap:16px;margin-top:24px;flex-wrap:wrap}
+input[type=range]{accent-color:var(--p);width:min(320px,100%);height:44px}
+#sizeOut{font-weight:700;font-size:20px;min-width:80px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chips button{border:2px solid var(--k);background:transparent;color:var(--k);border-radius:999px;padding:10px 18px;font-size:15px;font-weight:700;min-height:44px}
+.chips button[aria-pressed=true]{background:var(--k);color:var(--y)}
+</style>
+<section id="icone"><div class="wrap">
+<div id="iconStage" class="rv" aria-live="polite"></div>
+<div class="rv">
+<p class="eb">O ícone</p>
+<h2>O marreco sozinho também é a marca.</h2>
+<p style="margin-top:20px">Use o ícone onde o logo completo não cabe ou não precisa aparecer: foto de perfil, favicon, ícone de app, adesivos e assinaturas. Em tamanhos pequenos, mantenha o círculo inteiro e o olho visível.</p>
+<div class="ctl"><label for="size">Tamanho de teste</label><input type="range" id="size" min="16" max="320" value="200"><span id="sizeOut">200 px</span></div>
+<div class="chips" id="sizePresets"></div>
+</div>
+</div></section>
+
+<style>
+#construcao{background:#F6F4EF}
+#construcao .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(32px,6vw,80px);align-items:center}
+#consWrap{position:relative}
+#consWrap svg{width:100%;height:auto;display:block}
+#consWrap .dim{position:absolute;margin:0;font-size:15px;color:#7A756C;transform:translateY(-50%)}
+.steps{display:flex;flex-direction:column;gap:6px;margin-top:20px}
+.steps button{display:flex;gap:16px;align-items:baseline;text-align:left;background:transparent;border:0;border-radius:14px;padding:12px 14px;min-height:44px;color:inherit}
+.steps button b{color:var(--p);font-size:14px;flex:none;width:28px}
+.steps button[aria-pressed=true]{background:var(--w)}
+.cons-c{transition:stroke .25s,stroke-width .25s,stroke-dashoffset 1.6s ease-in-out;stroke-dasharray:1;stroke-dashoffset:1}
+#consWrap .gl{transition:transform 1s ease-out;transform-box:fill-box;transform:scaleX(0);transform-origin:left}
+#consWrap .gl.v{transform:scaleY(0);transform-origin:top}
+#consWrap .fill,#consWrap .dim,#consWrap .bar{opacity:0;transition:opacity .9s ease}
+#consWrap.reset *{transition:none!important}
+#consWrap.draw .cons-c{stroke-dashoffset:0}
+#consWrap.draw .gl{transform:none}
+#consWrap.draw .fill,#consWrap.draw .dim,#consWrap.draw .bar{opacity:1}
+#replay{margin-top:16px;border:2px solid var(--k);background:var(--y);color:var(--k);border-radius:999px;padding:10px 20px;font-weight:700;font-size:15px;min-height:44px}
+.cons-c.hl{stroke:var(--p)!important;stroke-width:1.6!important}
+</style>
+<section id="construcao"><div class="wrap">
+<div id="consWrap" class="rv"></div>
+<div class="rv">
+<p class="eb">Construção do ícone</p>
+<h2>Feito de círculos e retas.</h2>
+<p style="margin-top:16px;color:var(--mute)">Toque em cada parte para ver o círculo que a forma.</p>
+<div class="steps" id="steps"></div>
+<button id="replay">↻ Ver a construção de novo</button>
+</div>
+</div></section>
+
+<style>
+#protecao .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(32px,6vw,80px);align-items:center}
+#protecao .box{border:3px dashed var(--p);border-radius:12px;background:var(--y);padding:clamp(32px,7vw,96px);display:flex;justify-content:center;position:relative}
+#protecao .box .lk{font-size:clamp(36px,5.5vw,84px);color:var(--p)}
+#protecao p+p{margin-top:16px}
+</style>
+<section id="protecao"><div class="wrap">
+<div class="box rv"><span class="lk" data-logo>Marrek</span></div>
+<div class="rv">
+<p class="eb">Área de proteção e tamanho mínimo</p>
+<h2>Deixe o logo respirar.</h2>
+<p style="margin-top:20px"><b>Área de proteção:</b> mantenha em volta do logo um espaço livre igual ao tamanho do ícone. Nenhum texto ou imagem entra nessa área.</p>
+<p><b>Tamanho mínimo recomendado:</b> 120 px de largura no digital e 30 mm no impresso. Abaixo disso, use só o ícone.</p>
+</div>
+</div></section>
+
+<style>
+#bgPick button{border-color:var(--k);background:var(--bb);color:var(--bi);padding:10px 22px;transition:box-shadow .2s}
+#bgPick button[aria-pressed=true]{background:var(--bb);color:var(--bi);box-shadow:0 0 0 3px var(--c),0 0 0 6px var(--p)}
+#bgPick button[aria-pressed=true]::before{content:"✓ "}
+#versoes .stage{border-radius:24px;min-height:clamp(220px,32vw,380px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:background .4s;margin-top:32px;border:2px solid transparent}
+#versoes .stage .lk{font-size:clamp(52px,10vw,150px);transition:color .4s}
+#versoes .stage p{font-weight:700;transition:color .4s}
+</style>
+<section id="versoes"><div class="wrap">
+<p class="eb">Versões de cor</p>
+<h2 class="rv">Um logo, quatro fundos.</h2>
+<div class="chips" id="bgPick" role="group" aria-label="Escolher fundo"></div>
+<div class="stage rv" id="verStage"><span class="lk" id="verLogo">Marrek</span><p id="verNote"></p></div>
+</div></section>
+
+<style>
+#paleta .sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;margin-top:40px}
+#paleta button{background:transparent;border:0;padding:0;text-align:left;color:inherit;display:flex;flex-direction:column;gap:8px}
+#paleta .chip{height:180px;border-radius:20px;border:2px solid #E8E2D2;transition:transform .25s}
+#paleta button:hover .chip{transform:translateY(-6px)}
+#paleta .hex{font-weight:700;font-size:15px}
+#paleta small{font-size:14px;color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);visibility:hidden;background:var(--k);color:var(--y);padding:12px 22px;border-radius:999px;font-weight:700;transition:transform .3s;z-index:20}
+#toast.on{transform:translate(-50%,0);visibility:visible}
+</style>
+<section id="paleta"><div class="wrap">
+<p class="eb">Paleta</p>
+<h2 class="rv">Poucas cores, muita personalidade.</h2>
+<p style="margin-top:14px;color:var(--mute)">Toque numa cor para copiar o código.</p>
+<div class="sw rv" id="sw"></div>
+</div></section>
+<div id="toast" role="status"></div>
+
+<section id="porque-cores" style="background:var(--y)"><div class="wrap">
+<p class="eb" style="color:var(--k)">Por que essas cores</p>
+<h2 class="rv">Cores que param o scroll.</h2>
+<div class="grid rv" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:40px">
+<div class="card" style="background:var(--w)"><p class="eb" style="margin:0">Chamam atenção</p><h3>Param o scroll</h3><p>Amarelo e rosa vibrantes saltam no meio do feed e fazem a marca ser vista primeiro.</p></div>
+<div class="card" style="background:var(--p)"><p class="eb" style="margin:0;color:var(--k)">Fogem do óbvio</p><h3>Longe do azul e do roxo</h3><p>Saem das cores tradicionais de agências de marketing e deixam a Marreko diferente das outras.</p></div>
+<div class="card" style="background:var(--k);color:var(--w)"><p class="eb" style="margin:0;color:var(--y)">Lembram a gráfica</p><h3>Um pé no impresso</h3><p>Amarelo, magenta e preto remetem ao CMYK da impressão e ajudam a comunicar panfletos, cartões de visita e outros materiais.</p></div>
+</div>
+</div></section>
+
+<style>
+#tipo .tester{width:100%;font:700 clamp(36px,6vw,72px)/1.1 Gilroy,Arial,sans-serif;border:0;border-bottom:3px solid var(--k);background:transparent;padding:8px 0;margin:32px 0 8px;color:var(--k);letter-spacing:-.02em}
+#tipo .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:28px}
+#tipo .w .card{background:var(--w)}
+#tipo .w .s{font-size:40px;line-height:1.1;color:var(--k)}
+</style>
+<section id="tipo"><div class="wrap">
+<p class="eb">Tipografia</p>
+<h2 class="rv">Uma família só: Gilroy.</h2>
+<label for="tester" style="display:block;margin-top:24px;color:var(--mute)">Escreva para testar a fonte em todos os pesos</label>
+<input class="tester" id="tester" value="Bora fazer barulho">
+<div class="w rv" id="weights"></div>
+<div id="dl" hidden style="margin-top:28px"><h3>Baixar a fonte</h3><div class="chips" id="dlBtns"></div><p id="dlMsg" role="status" style="margin-top:10px;font-size:15px;color:var(--mute)"></p></div>
+<p style="margin-top:20px;font-size:14px;color:var(--mute)">A Gilroy é uma fonte paga: confirmar a licença comercial antes do uso oficial.</p>
+</div></section>
+
+<style>
+#bico .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(32px,6vw,80px);align-items:center}
+#bico img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:24px;display:block}
+#bico .mm{display:flex;gap:48px;align-items:flex-end;margin-top:28px}
+#bico .mm div{text-align:center}
+#bico .mm b{display:block;font-size:120px;line-height:1;font-weight:700}
+#bico .mm span{font-size:13px;font-weight:700;letter-spacing:.12em}
+#bico p+p{margin-top:14px}
+#bico{padding-top:0}
+</style>
+<section id="bico"><div class="wrap">
+<img class="rv" src="img/pato-m.jpg" alt="Pato branco de frente, com um M desenhado em preto na linha onde as penas encontram o bico">
+<div class="rv">
+<p class="eb">Tipografia · o M</p>
+<h2>O M vem do bico.</h2>
+<p style="margin-top:20px">Olhando o pato de frente, a linha onde as penas encontram o bico forma um M: duas laterais retas e uma ponta descendo no meio.</p>
+<p>Por isso o logo usa o <b>M maiúsculo</b>, com hastes retas e o V no centro, e não o <b>m minúsculo</b>, que é arredondado e não lembra o bico.</p>
+<div class="mm"><div><b style="color:var(--p)">M</b><span>ASSIM</span></div><div><b style="color:#B8B2A4">m</b><span style="color:#C4006A">NÃO ASSIM</span></div></div>
+</div>
+</div></section>
+
+<style>
+#incorretos .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:40px}
+#incorretos .card{background:var(--w);align-items:center;justify-content:center;min-height:200px;gap:20px;overflow:hidden}
+#incorretos .card .lk{font-size:40px}
+#incorretos .no{font-size:13px;font-weight:700;letter-spacing:.08em;color:#C4006A}
+</style>
+<section id="incorretos"><div class="wrap">
+<p class="eb">Usos incorretos</p>
+<h2 class="rv">O que evitar.</h2>
+<div class="g rv" id="bad"></div>
+</div></section>
+
+<style>
+#voz{background:var(--k);color:var(--w)}
+#voz .b{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:start;margin-top:48px}
+.bub{position:relative;border-radius:36px 36px 36px 8px;padding:36px 40px;display:flex;flex-direction:column;gap:12px;font-size:20px}
+.bub::after{content:"";position:absolute;bottom:-34px;left:0;border-top:36px solid var(--bc);border-right:60px solid transparent}
+.bub.r{border-radius:36px 36px 8px 36px}
+.bub.r::after{left:auto;right:0;border-right:0;border-left:60px solid transparent}
+@media(min-width:760px){.bub.r{margin-top:96px}}
+</style>
+<section id="voz"><div class="wrap">
+<p class="eb" style="color:var(--y)">Tom de voz</p>
+<h2 class="rv">Falamos como gente,<br>não como agência.</h2>
+<div class="b">
+<div class="bub rv" style="--bc:var(--y);background:var(--y);color:var(--k)"><p class="eb" style="color:var(--k);margin:0">Diga assim</p><p>“A gente cuida do seu Instagram.”</p><p>“Seu site pronto para vender.”</p><p>“Bora tirar sua marca do silêncio?”</p></div>
+<div class="bub r rv" style="--bc:#262626;background:#262626"><p class="eb" style="margin:0">Evite</p><p>“Soluções 360° de performance omnichannel.”</p><p>“Otimizamos seu funil de conversão.”</p><p>Termos técnicos sem explicação.</p></div>
+</div>
+</div></section>
+
+<style>
+#aplicacoes .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(32px,6vw,80px);align-items:center}
+.post{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:var(--y);padding:clamp(24px,5%,48px);max-width:480px;width:100%;justify-self:center}
+.post .lk{font-size:28px;color:var(--p)}
+.post h3{font-size:clamp(34px,5vw,52px);line-height:.98;letter-spacing:-.02em;margin-top:32px}
+.post .d{margin-top:16px;max-width:60%;font-size:16px}
+.post .cta{position:absolute;left:clamp(24px,5%,48px);bottom:clamp(24px,5%,48px);background:var(--k);color:var(--y);border-radius:999px;padding:12px 20px;font-weight:700;font-size:15px}
+.post .big{position:absolute;right:-16%;bottom:-12%;width:50%}
+.av{display:flex;align-items:center;gap:16px;margin-top:24px}
+.av span{width:88px;height:88px;border-radius:50%;background:var(--y);display:flex;align-items:center;justify-content:center;flex:none}
+#aplicacoes p+p{margin-top:14px}
+</style>
+<section id="aplicacoes"><div class="wrap">
+<div class="post rv" id="post"></div>
+<div class="rv">
+<p class="eb">Aplicações</p>
+<h2>A marca no feed.</h2>
+<p style="margin-top:20px">Posts em 1080 × 1350 px, título forte em Gilroy Bold, uma palavra em rosa e o marreco grande cortado no canto.</p>
+<p>Alterne os fundos amarelo, creme, preto e rosa para dar ritmo à grade do Instagram.</p>
+<div class="av"><span id="avatar"></span><p>Foto de perfil: ícone sobre fundo amarelo.</p></div>
+</div>
+</div></section>
+
+<style>
+#fim{background:var(--p);padding:clamp(80px,12vw,160px) 0}
+#fim .lk{font-size:clamp(64px,13vw,220px);color:var(--w)}
+#fim h2{margin-top:24px}
+#fim .ct{display:flex;flex-wrap:wrap;gap:12px;margin-top:48px}
+#fim .ct a{color:var(--k);background:var(--w);text-decoration:none;font-weight:700;font-size:18px;padding:12px 22px;border-radius:999px;min-height:44px;overflow-wrap:anywhere;transition:background .2s,color .2s}
+#fim .ct a:hover{background:var(--k);color:var(--y)}
+</style>
+<footer id="fim"><div class="wrap">
+<p class="eb" style="color:var(--k)">Marreko</p>
+<div class="lk rv" id="fimLogo">Marrek</div>
+<h2 class="rv">Bora fazer barulho?</h2>
+<div class="ct"><a href="https://marrekosoluçoesdigitais.com.br">marrekosoluçoesdigitais.com.br</a><a href="https://instagram.com/marreko.sd">@marreko.sd</a><a href="https://wa.me/5511967763544">WhatsApp (11) 96776-3544</a></div>
+</div></footer>
+
+<script>
+{
+const Y='#FFE500',P='#FF2D87',K='#000000',W='#FFFFFF';
+let n=0;
+const duck=(circle=P,fg=W,{beak=Y,eye=K,label='Ícone da Marreko: marreco geométrico num círculo',cls=''}={})=>{const id='d'+(n++);return `<svg viewBox="0 0 200 200" role="img" aria-label="${label}" class="${cls}"><defs><clipPath id="${id}"><circle cx="100" cy="100" r="100"/></clipPath></defs><g clip-path="url(#${id})"><rect width="200" height="200" fill="${circle}"/><path d="M19.4 83 H56.2 V116.5 A36 36 0 0 1 19.4 83 Z" fill="${beak}"/><path d="M62.8 121.4 V88 A50.15 50 0 0 1 163.1 88 V121.4 Z" fill="${fg}"/><circle cx="92.1" cy="89.6" r="15.7" fill="${eye}"/><circle cx="92.1" cy="89.6" r="8.7" fill="${fg}"/><path d="M62.8 130.9 H220 V220 H95 C72 195 62.8 172 62.8 150 Z" fill="${fg}"/><path d="M89.2 155.7 H220 V220 H140 C112 205 92 182 89.2 155.7 Z" fill="${circle}"/></g></svg>`};
+const $=s=>document.querySelector(s);
+
+/* logos */
+document.querySelectorAll('#navLogo,#hiDuck,[data-logo]').forEach(e=>e.insertAdjacentHTML('beforeend',duck()));
+$('#fimLogo').insertAdjacentHTML('beforeend',duck(K,W));
+
+/* nav */
+const secs=[['topo','Capa'],['essencia','Essência'],['logo','Logo'],['anatomia','Anatomia do logo'],['icone','Ícone'],['construcao','Construção do ícone'],['protecao','Área de proteção'],['versoes','Versões de cor'],['paleta','Paleta'],['porque-cores','Por que essas cores'],['tipo','Tipografia'],['bico','O M vem do bico'],['incorretos','Usos incorretos'],['voz','Tom de voz'],['aplicacoes','Aplicações'],['fim','Contato']];
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let idx=null;const mkIdx=()=>secs.map(([id,t])=>{const el=document.getElementById(id);const txt=(el.innerText||el.textContent).replace(/\s+/g,' ').trim();return{id,t,txt,n:norm(t+' '+txt)}});
+const bg=$('#burger'),q=$('#q'),ml=$('#mlist'),sl=$('#slist'),sres=$('#sres'),nav=document.querySelector('nav');let cur='topo';
+const drawMenu=()=>{ml.innerHTML=secs.map(([id,t],i)=>`<li><a href="#${id}" class="${id===cur?'at':''}"><b>${String(i+1).padStart(2,'0')}</b><span>${esc(t)}</span></a></li>`).join('')};
+const search=()=>{idx=idx||mkIdx();const k=norm(q.value.trim());if(!k){sres.hidden=true;return}let n=0;
+sl.innerHTML=idx.map((s,i)=>{if(!s.n.includes(k))return'';n++;let sn='';const p=norm(s.txt).indexOf(k);if(p>=0){const a=Math.max(0,p-40),e=Math.min(s.txt.length,p+k.length+60);sn=(a?'…':'')+esc(s.txt.slice(a,p))+'<mark>'+esc(s.txt.slice(p,p+k.length))+'</mark>'+esc(s.txt.slice(p+k.length,e))+(e<s.txt.length?'…':'')}return`<li><a href="#${s.id}"><b>${String(i+1).padStart(2,'0')}</b><span>${esc(s.t)}${sn?`<small>${sn}</small>`:''}</span></a></li>`}).join('');
+$('#mnone').hidden=n>0;sres.hidden=false};
+const closeS=()=>{sres.hidden=true;nav.classList.remove('srch');$('#sbtn').setAttribute('aria-expanded',false)};
+q.addEventListener('input',search);q.addEventListener('focus',search);
+q.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=sl.querySelector('a');if(f)f.click()}});
+sl.addEventListener('click',e=>{if(e.target.closest('a')){closeS();q.blur()}});
+$('#sbtn').addEventListener('click',()=>{const o=!nav.classList.contains('srch');nav.classList.toggle('srch',o);$('#sbtn').setAttribute('aria-expanded',o);if(o)q.focus();else closeS()});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#sbar'))closeS()});
+const openM=o=>{document.body.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);if(o){drawMenu();closeS();setTimeout(()=>ml.querySelector('a.at,a')?.focus(),300)}};
+bg.addEventListener('click',()=>openM(true));$('#mclose').addEventListener('click',()=>{openM(false);bg.focus()});$('#shade').addEventListener('click',()=>openM(false));
+ml.addEventListener('click',e=>{if(e.target.closest('a'))openM(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.body.classList.contains('open')){openM(false);bg.focus()}else closeS()}});
+const navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)cur=e.target.id}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(([i])=>navObs.observe(document.getElementById(i)));
+
+/* reveal */
+const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');rvObs.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>rvObs.observe(e));
+
+/* icon size */
+const stage=$('#iconStage'),size=$('#size'),out=$('#sizeOut');
+stage.innerHTML=duck();
+const setSize=v=>{const s=stage.querySelector('svg');s.style.width=s.style.height=v+'px';out.textContent=v+' px';size.value=v;document.querySelectorAll('#sizePresets button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===+v))};
+const pre=[[320,'Embalagem'],[200,'Avatar'],[96,'App'],[48,'Redes'],[24,'Favicon']];
+$('#sizePresets').innerHTML=pre.map(([v,t])=>`<button data-v="${v}" aria-pressed="false">${t} · ${v}</button>`).join('');
+$('#sizePresets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSize(b.dataset.v)});
+size.addEventListener('input',()=>setSize(size.value));
+setSize(200);
+
+/* construction */
+const S='#8F897E',F='#EFECE5',Fd='#DCD7CD';
+const circles=[['ext',100,100,100],['cab',112.95,88,50.15],['bic',55.3,80.5,36],['olh',92.1,89.6,15.7],['olh',92.1,89.6,8.7],['cor',165.8,145,103.1],['cor',176,139.3,88.3]];
+const guides=[37.85,88,121.4,130.9,155.7].map((y,i)=>`<line class="gl" style="transition-delay:${.1+i*.12}s" x1="0" y1="${y}" x2="270" y2="${y}" stroke="#A9A398" stroke-width=".5" stroke-dasharray="2.5 2"/>`).join('')+[62.8,89.2,112.95,163.1].map((x,i)=>`<line class="gl v" style="transition-delay:${.3+i*.12}s" x1="${x}" y1="0" x2="${x}" y2="200" stroke="#A9A398" stroke-width=".5" stroke-dasharray="2.5 2"/>`).join('');
+const bar=(x,a,b)=>`<path class="bar" style="transition-delay:2.4s" d="M${x} ${a}V${b}M${x-3} ${a}H${x+3}M${x-3} ${b}H${x+3}" stroke="#7A756C" stroke-width=".6"/>`;
+$('#consWrap').innerHTML=`<svg viewBox="-75 -10 355 270" role="img" aria-label="Construção do ícone: o marreco em cinza com os círculos que formam o contorno, a cabeça, o bico, o olho, o pescoço e o peito, e as medidas x e x/2"><defs><clipPath id="kc"><circle cx="100" cy="100" r="100"/></clipPath></defs><g class="fill" style="transition-delay:2s" clip-path="url(#kc)"><rect width="200" height="200" fill="${Fd}"/><path d="M19.4 83 H56.2 V116.5 A36 36 0 0 1 19.4 83 Z" fill="${F}"/><path d="M62.8 121.4 V88 A50.15 50 0 0 1 163.1 88 V121.4 Z" fill="${F}"/><circle cx="92.1" cy="89.6" r="15.7" fill="${Fd}"/><circle cx="92.1" cy="89.6" r="8.7" fill="${F}"/><path d="M62.8 130.9 H220 V220 H95 C72 195 62.8 172 62.8 150 Z" fill="${F}"/><path d="M89.2 155.7 H220 V220 H140 C112 205 92 182 89.2 155.7 Z" fill="${Fd}"/></g>${guides}${circles.map(([k,cx,cy,r],i)=>`<circle class="cons-c" pathLength="1" style="transition-delay:0s,0s,${.6+i*.22}s" data-k="${k}" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${S}" stroke-width=".7"/>`).join('')}${bar(-15,0,200)}${bar(-45,37.85,138.15)}</svg><p class="dim" style="transition-delay:2.6s;left:${(63/355*100).toFixed(2)}%;top:${(110/270*100).toFixed(2)}%">x</p><p class="dim" style="transition-delay:2.6s;left:${(31/355*100).toFixed(2)}%;top:${(98/270*100).toFixed(2)}%">x/2</p>`;
+const st=[['ext','Círculo externo','a base, com diâmetro x.'],['cab','Cabeça','semicírculo de diâmetro x/2 sobre um retângulo.'],['bic','Bico','um quarto de círculo, voltado para o nome.'],['olh','Olho','dois círculos concêntricos.'],['cor','Corpo','faixas horizontais e duas curvas, o pescoço e o peito, cada uma parte de um círculo.']];
+$('#steps').innerHTML=st.map(([k,t,d],i)=>`<button data-k="${k}" aria-pressed="false"><b>0${i+1}</b><span><strong>${t}:</strong> ${d}</span></button>`).join('');
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';document.querySelectorAll('#steps button').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));document.querySelectorAll('.cons-c').forEach(c=>c.classList.toggle('hl',on&&c.dataset.k===b.dataset.k))});
+
+/* versions */
+const vers=[['Amarelo',Y,P,duck(),'Principal: rosa sobre amarelo.',K],['Creme','#FAF6EC',P,duck(),'Respiro: site, propostas e documentos.',K],['Preto',K,P,duck(),'Destaque: lançamentos, stories e materiais premium.',W],['Rosa',P,W,duck(K,W),'Letras brancas e ícone com círculo preto.',K]];
+$('#bgPick').innerHTML=vers.map((v,i)=>`<button data-i="${i}" aria-pressed="${i===0}" style="--bb:${v[1]};--bi:${v[1]==='#FAF6EC'||v[1]===Y?K:(v[1]===P?K:W)}">${v[0]}</button>`).join('');
+const vs=$('#verStage'),vl=$('#verLogo'),vn=$('#verNote');
+const setVer=i=>{const[name,bg,col,ic,note,ink]=vers[i];vs.style.background=bg;vs.style.borderColor=bg==='#FAF6EC'?'#E8E2D2':'transparent';vl.style.color=col;vl.innerHTML='Marrek'+ic;vn.textContent=name+' · '+note;vn.style.color=ink;document.querySelectorAll('#bgPick button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i))};
+$('#bgPick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setVer(+b.dataset.i)});
+setVer(0);
+
+/* palette */
+const pal=[['Amarelo','#FFE500','Cor principal e fundo de destaque'],['Rosa','#FF2D87','Logo, ícone e palavras-chave'],['Preto','#000000','Textos, botões e fundos fortes'],['Creme','#FAF6EC','Fundo de respiro: site e documentos'],['Branco','#FFFFFF','Detalhes do pato e texto sobre rosa']];
+$('#sw').innerHTML=pal.map(([n,h,r])=>`<button data-h="${h}" aria-label="Copiar ${n} ${h}"><span class="chip" style="background:${h}"></span><h3>${n}</h3><span class="hex">${h}</span><small>${r}</small></button>`).join('');
+const toast=$('#toast');let tt;
+const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1800)};
+$('#sw').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.h);say(b.dataset.h+' copiado')}catch{say('Código: '+b.dataset.h)}});
+
+/* type tester */
+const ws=[[700,'Bold · 700','Títulos, chamadas, botões e etiquetas.'],[800,'Heavy · 800','Só em tamanho grande: pesada demais para textos pequenos.'],[500,'Medium · 500','Textos de posts, legendas e descrições curtas.'],[400,'Regular · 400','Textos longos no site, propostas e contratos.']];
+const tester=$('#tester');
+const drawW=()=>{const t=tester.value||'Marreko';$('#weights').innerHTML=ws.map(([w,l,u])=>`<div class="card"><p class="eb" style="margin:0">${l}</p><p class="s" style="font-weight:${w}"></p><p style="font-size:15px;color:var(--mute)">${u}</p></div>`).join('');document.querySelectorAll('#weights .s').forEach(p=>p.textContent=t)};
+tester.addEventListener('input',drawW);drawW();
+
+/* wrong uses */
+const lk=(c,ic,st='',ff='')=>`<span class="lk" style="color:${c};${st}${ff}">Marrek${ic}</span>`;
+const bad=[[lk(P,duck(),'transform:scaleX(1.3)'),'Distorcer'],[lk('#2F5BFF',duck('#2F5BFF')),'Trocar as cores'],[`<div style="background:${P};padding:12px 20px;border-radius:12px">${lk(P,duck())}</div>`,'Rosa sobre rosa'],[lk(P,duck(),'transform:rotate(-12deg)'),'Girar'],[lk(P,duck(),'','font-family:Georgia,serif;'),'Trocar a fonte'],[`<span class="lk" style="color:${P}">Marreko</span>`,'Tirar o pato']];
+$('#bad').innerHTML=bad.map(([h,t])=>`<div class="card">${h}<p class="no">NÃO · ${t.toUpperCase()}</p></div>`).join('');
+
+/* application */
+$('#post').innerHTML=`<span class="lk">Marrek${duck()}</span><h3>Anúncios para sua <span style="color:${P}">agência</span></h3><p class="d">Campanhas com estratégia e criativos.</p><span class="cta">Fale com a gente →</span><span class="big">${duck()}</span>`;
+$('#avatar').innerHTML=duck().replace('<svg','<svg width="72" height="72"');
+
+/* construction drawing */
+const cw=$('#consWrap');
+const play=()=>{cw.classList.add('reset');cw.classList.remove('draw');void cw.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>{cw.classList.remove('reset');cw.classList.add('draw')}))};
+const hd=$('#hiDuck');
+const intro=()=>{hd.classList.remove('go');void hd.offsetWidth;hd.classList.add('go');if(window.quackAt)quackAt(1.45)};
+hd.addEventListener('click',intro);
+const startIntro=()=>{if(document.visibilityState!=='visible'){document.addEventListener('visibilitychange',startIntro,{once:true});return}(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(()=>hd.classList.add('go')))};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)hd.classList.add('go');else startIntro();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)cw.classList.add('draw');
+else{const co=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){play();co.disconnect()}}),{threshold:.35});co.observe(cw)}
+$('#replay').addEventListener('click',play);
+
+/* font download */
+const fonts=[['Gilroy.zip','Todos os pesos (.zip)'],['Gilroy-Bold.ttf','Bold 700'],['Gilroy-Heavy.ttf','Heavy 800'],['Gilroy-Medium.ttf','Medium 500'],['Gilroy-Regular.ttf','Regular 400']];
+$('#dlBtns').innerHTML=fonts.map(([f,t],i)=>`<button data-f="${f}"${i===0?' style="background:var(--k);color:var(--y)"':''}>↓ ${t}</button>`).join('');
+const msg=$('#dlMsg');
+(async()=>{try{const d=await window.claude?.use?.('downloads');if(!d)return;$('#dl').hidden=false;
+$('#dlBtns').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;msg.textContent='Preparando…';
+try{let blob;
+if(b.dataset.f==='Gilroy.zip'){await new Promise((ok,no)=>{if(window.JSZip)return ok();const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+const z=new JSZip();for(const [f] of fonts.slice(1))z.file(f,await (await fetch('fonts/'+f)).blob());blob=await z.generateAsync({type:'blob'})}
+else blob=await (await fetch('fonts/'+b.dataset.f)).blob();
+await d.save({filename:b.dataset.f,data:blob});msg.textContent=b.dataset.f+' baixado.'}
+catch(err){msg.textContent=err?.code==='declined'?'Download cancelado.':'Não foi possível baixar aqui. Tente abrir a página no navegador do computador.'}})}catch{}})();
+
+/* quack */
+let ac=null,on=true,last=0,greeted=false;
+try{on=localStorage.getItem('mk-snd')!=='0'}catch{}
+const sb=$('#snd');
+const showSnd=()=>{sb.setAttribute('aria-pressed',on);sb.setAttribute('aria-label',on?'Som do pato ligado':'Som do pato desligado');sb.querySelector('.w').style.display=on?'':'none';sb.querySelector('.x').style.display=on?'none':''};
+showSnd();
+let vol=.45,mg=null;try{const v=localStorage.getItem('mk-vol');if(v!==null)vol=+v}catch{}
+const vEl=$('#vol'),v2=$('#vol2');vEl.value=v2.value=Math.round(vol*100);
+const ctx=()=>{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A();mg=ac.createGain();mg.gain.value=vol*vol;mg.connect(ac.destination)}return ac};
+[vEl,v2].forEach(el=>el.addEventListener('input',()=>{vEl.value=v2.value=el.value;vol=el.value/100;if(mg)mg.gain.value=vol*vol;try{localStorage.setItem('mk-vol',vol)}catch{}}));
+[vEl,v2].forEach(el=>el.addEventListener('change',()=>{if(!on){on=true;showSnd()}const c=ctx();c&&c.resume().then(()=>quack()).catch(()=>{})}));
+let qbuf=null;
+const loadQ=()=>qbuf||(qbuf=fetch('quack.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>ctx().decodeAudioData(b,ok,no))).catch(()=>null));
+const quack=async(t0=0,rate=1)=>{const c=ctx();if(!c||c.state!=='running'||!on)return;const b=await loadQ();if(!b)return;const s=c.createBufferSource();s.buffer=b;s.playbackRate.value=rate;s.connect(mg);s.start(c.currentTime+t0)};
+window.quackAt=t=>quack(t);
+const greet=()=>{if(greeted||!on)return;greeted=true;quack(0,1)};
+const unlock=()=>{const c=ctx();if(!c)return;c.resume().then(greet).catch(()=>{})};
+/* try at open; browsers usually wait for the first touch or click */
+try{const c=ctx();if(c)c.resume().then(()=>{if(c.state==='running')greet()}).catch(()=>{})}catch{}
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,unlock,{once:true,capture:true}));
+document.querySelectorAll('#hiDuck,#fimLogo').forEach(el=>el.addEventListener('pointerenter',()=>{if(!on)return;const n=performance.now();if(n-last<450)return;last=n;quack()}));
+sb.addEventListener('click',e=>{e.stopPropagation();on=!on;try{localStorage.setItem('mk-snd',on?'1':'0')}catch{}showSnd();if(on){const c=ctx();c&&c.resume().then(()=>quack()).catch(()=>{})}});
+}
+</script>
+</body>
+</html>

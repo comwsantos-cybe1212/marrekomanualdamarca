@@ -353,15 +353,7 @@ input[type=range]{accent-color:var(--p);width:min(320px,100%);height:44px}
 <style>
 #icones .top{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(32px,6vw,80px);align-items:center}
 #pet{width:min(340px,80vw);height:auto;display:block;margin:0 auto}
-#pet .hs,#pet .hf{transform-box:view-box;transition:transform .5s cubic-bezier(.35,1.5,.5,1),opacity .18s}
-#pet .hs{transform-origin:113px 121px}
-#pet .hf{opacity:0;transform-origin:113px 121px;transform:scale(.9)}
-#pet.up .hs{transform-origin:163px 121px;transform:rotate(17deg)}
-#pet.down .hs{transform-origin:63px 121px;transform:rotate(-15deg)}
-#pet.front .hs{opacity:0}
-#pet.front .hf{opacity:1;transform:none}
-#pet .eye{transform-box:fill-box;transform-origin:center;transition:transform .09s}
-#pet.blink .eye{transform:scaleY(.12)}
+
 #poses{justify-content:center;margin-top:20px}
 #icgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:40px}
 .ic{background:var(--w);border:0;border-radius:22px;padding:24px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--k);font-size:15px;font-weight:700;transition:transform .25s,box-shadow .25s}
@@ -376,7 +368,7 @@ input[type=range]{accent-color:var(--p);width:min(320px,100%);height:44px}
 </style>
 <section id="icones"><div class="wrap">
 <div class="top">
-<div class="rv"><svg id="pet" viewBox="0 0 200 200" role="img" aria-label="O marreco da Marreko olhando para os lados"><defs><clipPath id="petc"><circle cx="100" cy="100" r="100"/></clipPath></defs><g clip-path="url(#petc)"><rect width="200" height="200" fill="#FF2D87"/><path d="M62.8 130.9 H220 V220 H95 C72 195 62.8 172 62.8 150 Z" fill="#FFFFFF"/><path d="M89.2 155.7 H220 V220 H140 C112 205 92 182 89.2 155.7 Z" fill="#FF2D87"/><g class="hs"><path d="M19.4 83 H56.2 V116.5 A36 36 0 0 1 19.4 83 Z" fill="#FFE500"/><path d="M62.8 121.4 V88 A50.15 50 0 0 1 163.1 88 V121.4 Z" fill="#FFFFFF"/><g class="eye"><circle cx="92.1" cy="89.6" r="15.7" fill="#000"/><circle cx="92.1" cy="89.6" r="8.7" fill="#FFFFFF"/></g></g><g class="hf"><path d="M62.8 121.4 V88 A50.15 50 0 0 1 163.1 88 V121.4 Z" fill="#FFFFFF"/><g class="eye"><circle cx="90" cy="86" r="13" fill="#000"/><circle cx="90" cy="86" r="7" fill="#FFFFFF"/><circle cx="136" cy="86" r="13" fill="#000"/><circle cx="136" cy="86" r="7" fill="#FFFFFF"/></g><path d="M90 106c8-9 38-9 46 0c-2 11-11 18-23 18s-21-7-23-18z" fill="#FFE500"/></g></g></svg><div class="chips" id="poses" role="group" aria-label="Posição do marreco"></div></div>
+<div class="rv"><svg id="pet" viewBox="0 0 200 200" role="img" aria-label="O marreco da Marreko olhando para os lados"><defs><clipPath id="petc"><circle cx="100" cy="100" r="100"/></clipPath><clipPath id="hclip"><polygon class="hpoly" points="-20,-20 220,-20 220,121.4 -20,121.4"/></clipPath></defs><g clip-path="url(#petc)"><rect width="200" height="200" fill="#FF2D87"/><path d="M62.8 130.9 H220 V220 H95 C72 195 62.8 172 62.8 150 Z" fill="#FFFFFF"/><path d="M89.2 155.7 H220 V220 H140 C112 205 92 182 89.2 155.7 Z" fill="#FF2D87"/><g class="hs" clip-path="url(#hclip)"><g class="hrot"><path d="M19.4 83H56.2V116.5A36 36 0 0 1 19.4 83Z" fill="#FFE500"/><path d="M62.8 200V88A50.15 50 0 0 1 163.1 88V200Z" fill="#FFFFFF"/><g class="eye" data-c="92.1 89.6"><circle cx="92.1" cy="89.6" r="15.7" fill="#000"/><circle cx="92.1" cy="89.6" r="8.7" fill="#FFFFFF"/></g></g></g><g class="hf" opacity="0"><path d="M62.8 121.4V88A50.15 50 0 0 1 163.1 88V121.4Z" fill="#FFFFFF"/><g class="eye" data-c="113 86"><circle cx="90" cy="86" r="13" fill="#000"/><circle cx="90" cy="86" r="7" fill="#FFFFFF"/><circle cx="136" cy="86" r="13" fill="#000"/><circle cx="136" cy="86" r="7" fill="#FFFFFF"/></g><path d="M90 106c8-9 38-9 46 0c-2 11-11 18-23 18s-21-7-23-18z" fill="#FFE500"/></g></g></svg><div class="chips" id="poses" role="group" aria-label="Posição do marreco"></div><p style="text-align:center;margin-top:12px"><a href="#baixar" style="color:var(--k);font-weight:700">↓ Baixar a animação em vídeo e GIF</a></p></div>
 <div class="rv">
 <p class="eb">Personagem e ícones</p>
 <h2>O marreco presta atenção em tudo.</h2>
@@ -438,7 +430,7 @@ input[type=range]{accent-color:var(--p);width:min(320px,100%);height:44px}
 <p style="margin-top:16px;max-width:640px">Todos os arquivos em PNG, prontos para posts, propostas e materiais impressos. Toque em um item para baixar, ou baixe o grupo inteiro em .zip.</p>
 <div class="grp"><h3>Logo completo <button class="zipb alt" data-z="logos">Baixar todos (.zip)</button></h3><div class="tiles" id="tLogos"></div></div>
 <div class="grp"><h3>Ícone da marca <button class="zipb alt" data-z="icone">Baixar todos (.zip)</button></h3><div class="tiles" id="tIcone"></div></div>
-<div class="grp"><h3>O marreco em todas as posições <button class="zipb alt" data-z="poses">Baixar todos (.zip)</button></h3><div class="tiles" id="tPoses"></div></div>
+<div class="grp"><h3>O marreco em todas as posições <button class="zipb alt" data-z="poses">Baixar todos (.zip)</button></h3><div class="tiles" id="tPoses"></div><h3 style="margin-top:28px">Animação do marreco olhando para os lados <button class="zipb alt" data-z="anim">Baixar todas (.zip)</button></h3><div class="tiles" id="tAnim"></div></div>
 <div class="grp"><h3>Ícones de serviço <button class="zipb alt" data-z="icons">Baixar os 17 ícones (.zip)</button></h3><p style="color:var(--mute)">Cada ícone também pode ser baixado sozinho na seção Personagem e ícones.</p></div>
 <button class="zipb" id="kit">↓ Baixar o kit completo da marca (.zip)</button>
 <p id="dlState" role="status" style="margin-top:12px;font-size:15px"></p>
@@ -594,21 +586,35 @@ try{const c=ctx();if(c)c.resume().then(()=>{if(c.state==='running')greet()}).cat
 document.querySelectorAll('#hiDuck,#fimLogo').forEach(el=>el.addEventListener('pointerenter',()=>{if(!on)return;const n=performance.now();if(n-last<450)return;last=n;quack()}));
 sb.addEventListener('click',e=>{e.stopPropagation();on=!on;try{localStorage.setItem('mk-snd',on?'1':'0')}catch{}showSnd();if(on){const c=ctx();c&&c.resume().then(()=>quack()).catch(()=>{})}});
 
-/* pet duck */
+/* pet duck: one timeline drives the page, the PNGs and the video */
 const pet=$('#pet');const poses=[['side','De lado'],['up','Para cima'],['front','De frente'],['down','Para baixo']];
-$('#poses').innerHTML=poses.map(([k,t])=>`<button data-k="${k}" aria-pressed="${k==='side'}">${t}</button>`).join('')+'<button data-k="auto" aria-pressed="true">▶ Animar</button>';
-let auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,step=0,pt;
-const setPose=k=>{pet.classList.remove('up','down','front');if(k!=='side')pet.classList.add(k);document.querySelectorAll('#poses button').forEach(b=>{if(b.dataset.k!=='auto')b.setAttribute('aria-pressed',b.dataset.k===k)})};
-const blink=()=>{pet.classList.add('blink');setTimeout(()=>pet.classList.remove('blink'),140)};
-const seq=['side','up','side','front','side','down'];
-const tick=()=>{if(!auto)return;const k=seq[step++%seq.length];setPose(k);if(k==='side'&&Math.random()<.6)setTimeout(blink,500);pt=setTimeout(tick,k==='side'?1300:1000)};
-const autoBtn=()=>$('#poses [data-k=auto]');
-const setAuto=a=>{auto=a;autoBtn().setAttribute('aria-pressed',a);autoBtn().textContent=a?'❚❚ Pausar':'▶ Animar';clearTimeout(pt);if(a)tick()};
-$('#poses').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k==='auto')return setAuto(!auto);setAuto(false);setPose(b.dataset.k);if(b.dataset.k==='side')setTimeout(blink,300)});
-pet.addEventListener('click',blink);
-const petObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(auto&&!pt)tick()}else{clearTimeout(pt);pt=null}}));petObs.observe(pet);
-setAuto(auto);clearTimeout(pt);pt=null;
-
+const PZ={side:{a:0,f:0},up:{a:17,px:163.1,py:121.4,f:0},down:{a:-15,px:62.8,py:121.4,f:0},front:{a:0,f:1}};
+const TL=[['side',1.3],['up',1],['side',1.3],['front',1.2],['side',1.3],['down',1]],TLEN=TL.reduce((x,y)=>x+y[1],0);
+const easeB=p=>{const c=1.4,c3=c+1;return 1+c3*(p-1)**3+c*(p-1)**2};
+const cl=x=>Math.max(0,Math.min(1,x));
+const mix=(from,to,u)=>{const A=PZ[from],B=PZ[to],piv=B.px!==undefined?B:A.px!==undefined?A:{px:113,py:121.4};const e=easeB(cl(u/.45)),fo=u>=.06?B.f:A.f,fs=B.f?.86+.14*easeB(cl(u/.35)):1;
+ return{a:A.a+(B.a-A.a)*e,px:piv.px,py:piv.py,f:fo,fs,blink:0}};
+const stateAt=t=>{t=((t%TLEN)+TLEN)%TLEN;let acc=0;for(let i=0;i<TL.length;i++){const [k,d]=TL[i];if(t<acc+d){const u=t-acc,prev=TL[(i+TL.length-1)%TL.length][0],st=mix(prev,k,u);if(k==='side'&&u>.6&&u<.74)st.blink=1;return st}acc+=d}return mix('side','side',1)};
+const applyState=(svg,st)=>{const r=svg.querySelector('.hrot'),hp=svg.querySelector('.hpoly'),hs=svg.querySelector('.hs'),hf=svg.querySelector('.hf');
+ r.setAttribute('transform',`rotate(${st.a.toFixed(3)} ${st.px} ${st.py})`);
+ const tb=Math.tan(st.a*.215*Math.PI/180),yA=x=>(st.py+(x-st.px)*tb).toFixed(3);
+ hp.setAttribute('points',`-20,-20 220,-20 220,${yA(220)} -20,${yA(-20)}`);
+ hs.setAttribute('opacity',st.f>.999?0:1);hf.setAttribute('opacity',st.f.toFixed(3));
+ const sc=st.fs??1;hf.setAttribute('transform',`translate(${113*(1-sc)} ${121*(1-sc)}) scale(${sc})`);
+ svg.querySelectorAll('.eye').forEach(e=>{const [cx,cy]=e.dataset.c.split(' ').map(Number),k=st.blink?.12:1;e.setAttribute('transform',k===1?'':`translate(0 ${cy*(1-k)}) scale(1 ${k})`)})};
+window.__petAt=t=>applyState(pet,stateAt(t));
+$('#poses').innerHTML=poses.map(([k,t])=>`<button data-k="${k}" aria-pressed="false">${t}</button>`).join('')+'<button data-k="auto" aria-pressed="true">❚❚ Pausar</button>';
+let auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),tOff=0,raf=0,vis=false,manual=null;
+const loop=now=>{raf=0;if(!vis)return;if(auto){applyState(pet,stateAt((now-t0)/1000+tOff))}else if(manual){const u=(now-manual.s)/1000;const st=mix(manual.from,manual.to,u);if(manual.blink&&u>.1&&u<.24)st.blink=1;applyState(pet,st);if(u>.8){manual=null;return}}else return;raf=requestAnimationFrame(loop)};
+const kick=()=>{if(!raf&&vis)raf=requestAnimationFrame(loop)};
+let lastPose='side';
+const press=k=>document.querySelectorAll('#poses button').forEach(b=>{if(b.dataset.k!=='auto')b.setAttribute('aria-pressed',b.dataset.k===k)});
+const goPose=(k,bl)=>{manual={from:lastPose,to:k,s:performance.now(),blink:bl};lastPose=k;press(k);kick()};
+const setAuto=a=>{auto=a;const b=$('#poses [data-k=auto]');b.setAttribute('aria-pressed',a);b.textContent=a?'❚❚ Pausar':'▶ Animar';if(a){t0=performance.now();press('');lastPose='side'}kick()};
+$('#poses').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k==='auto')return setAuto(!auto);if(auto)setAuto(false);goPose(b.dataset.k,b.dataset.k==='side')});
+pet.addEventListener('click',()=>{if(auto)return;goPose(lastPose,true)});
+const petObs=new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;kick()}));petObs.observe(pet);
+applyState(pet,stateAt(0));setAuto(auto);
 
 /* ===== downloads ===== */
 const getDL=(()=>{let pr=null;return()=>pr||(pr=(window.claude&&window.claude.use?Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),8000))]).catch(()=>null):Promise.resolve(null)))})();
@@ -628,12 +634,13 @@ const logoPng=async([id,,bg,ink,circ])=>{await document.fonts.load('700 100px Gi
  x.fillStyle=ink;x.textBaseline='alphabetic';x.fillText('Marrek',pad,pad+.773*F);const img=await svgImg(circ==='mono'?duckMono(ink):duck(circ,W),iS*2,iS*2);x.drawImage(img,pad+tw+.062*F,pad+.33*F,iS,iS);return toBlob(c)};
 const iconV=[['rosa','Rosa',P],['preto','Preto',K],['todo-branco','Todo branco','m'+W],['todo-preto','Todo preto','m'+K]];
 const iconSvg=c=>c[0]==='m'?duckMono(c.slice(1)):duck(c,W);
-const poseSvg=k=>{const c=pet.cloneNode(true),hs=c.querySelector('.hs'),hf=c.querySelector('.hf');c.querySelectorAll('.eye').forEach(e=>e.removeAttribute('class'));
- if(k==='front'){hs.remove();hf.removeAttribute('class')}else{hf.remove();hs.removeAttribute('class');if(k==='up')hs.setAttribute('transform','rotate(17 163 121)');if(k==='down')hs.setAttribute('transform','rotate(-15 63 121)')}return c};
+let pN=0;const poseSvg=k=>{const c=pet.cloneNode(true),id='p'+(pN++);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>{e.id=e.id+id});c.innerHTML=c.innerHTML.replace(/url\(#(petc|hclip)\)/g,(m,g)=>`url(#${g}${id})`);applyState(c,mix(k,k,5));return c};
+const animV=[['marreko-pato-animado.mp4','Vídeo MP4','Fundo amarelo · 1080 px'],['marreko-pato-animado.gif','GIF','Fundo amarelo · 540 px'],['marreko-pato-animado-transparente.webm','Vídeo WebM','Fundo transparente · 1080 px']];
 const files={
  logos:()=>logoV.map(v=>[`marreko-logo-${v[0]}.png`,()=>logoPng(v)]),
  icone:()=>iconV.map(([id,,c])=>[`marreko-icone-${id}.png`,()=>svgPng(iconSvg(c),1024)]),
  poses:()=>poses.map(([k,t])=>[`marreko-pato-${{side:'de-lado',up:'para-cima',front:'de-frente',down:'para-baixo'}[k]}.png`,()=>svgPng(poseSvg(k),1024)]),
+ anim:()=>animV.map(([f])=>[f,()=>fetch('anim/'+f).then(r=>{if(!r.ok)throw 0;return r.blob()})]),
  icons:()=>[...document.querySelectorAll('#icgrid .ic')].map(e=>[`marreko-icone-${e.dataset.n}.png`,()=>svgPng(e.querySelector('svg'),512)])};
 const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
@@ -655,9 +662,10 @@ const tile=(pv,t,sub,attr)=>`<button class="tile" ${attr}><span class="pv"${pv[1
 const checker='repeating-conic-gradient(#EFEAE0 0 25%,#fff 0 50%) 0 0/16px 16px',checkerD='repeating-conic-gradient(#3a3a3a 0 25%,#2a2a2a 0 50%) 0 0/16px 16px';
 $('#tLogos').innerHTML=logoV.map((v,i)=>tile([`<span class="lk" style="color:${v[3]}">Marrek${logoIcon(v)}</span>`,v[2]||(v[3]===W?checkerD:checker)],v[1],'PNG em alta resolução',`data-g="logos" data-i="${i}"`)).join('');
 $('#tIcone').innerHTML=iconV.map(([id,t,c],i)=>tile([iconSvg(c).replace('<svg','<svg class="pp"'),c==='m'+W?checkerD:c==='m'+K?checker:''],t,'PNG · 1024 px',`data-g="icone" data-i="${i}"`)).join('');
-$('#tPoses').innerHTML=poses.map(([k,t],i)=>{const sv=poseSvg(k);sv.setAttribute('class','pp');sv.removeAttribute('id');return tile([sv.outerHTML.replace(/petc/g,'pc'+i),''],t,'PNG · 1024 px',`data-g="poses" data-i="${i}"`)}).join('');
+$('#tPoses').innerHTML=poses.map(([k,t],i)=>{const sv=poseSvg(k);sv.setAttribute('class','pp');return tile([sv.outerHTML,''],t,'PNG · 1024 px',`data-g="poses" data-i="${i}"`)}).join('');
+$('#tAnim').innerHTML=animV.map(([f,t,sub],i)=>tile([i===1?`<img src="anim/${f}" alt="" style="height:100px;border-radius:50%">`:`<video src="anim/${f}" muted loop autoplay playsinline style="height:100px;border-radius:50%"></video>`,i===2?checker:Y],t,sub,`data-g="anim" data-i="${i}"`)).join('');
 $('#baixar').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t){const [n,mk]=files[t.dataset.g]()[+t.dataset.i];return one(n,mk)}
- const z=e.target.closest('[data-z]');if(z)return zipOf([z.dataset.z],`marreko-${z.dataset.z}.zip`);if(e.target.closest('#kit'))zipOf(['logos','icone','poses','icons'],'marreko-kit-da-marca.zip')});
+ const z=e.target.closest('[data-z]');if(z)return zipOf([z.dataset.z],`marreko-${z.dataset.z}.zip`);if(e.target.closest('#kit'))zipOf(['logos','icone','poses','anim','icons'],'marreko-kit-da-marca.zip')});
 $('#icgrid').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const c=b.closest('.ic'),n=c.dataset.n,sv=c.querySelector('svg');
  if(b.dataset.a==='png')return one(`marreko-icone-${n}.png`,()=>svgPng(sv,512));
  const el=sv.cloneNode(true);el.setAttribute('xmlns','http://www.w3.org/2000/svg');el.setAttribute('width','48');el.setAttribute('height','48');el.removeAttribute('aria-hidden');

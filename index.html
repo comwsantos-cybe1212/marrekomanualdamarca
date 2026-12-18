@@ -6,10 +6,10 @@
 <title>Manual da marca Marreko</title>
 <meta name="claude:search" content="Manual da marca interativo da Marreko, com logo, ícone do marreco, construção geométrica, paleta de cores, tipografia, usos incorretos, tom de voz e aplicações. Página amarela, rosa e preta com navegação por seções, cores que copiam o código com um clique, troca de fundos do logo e ícone em tamanhos ajustáveis. Também chamado de guia de identidade visual ou brandbook.">
 <style>
-@font-face{font-family:Gilroy;src:url(fonts/Gilroy-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:Gilroy;src:url(fonts/Gilroy-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:Gilroy;src:url(fonts/Gilroy-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:Gilroy;src:url(fonts/Gilroy-Heavy.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:Gilroy;src:url(fonts/Gilroy-Regular.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Gilroy;src:url(fonts/Gilroy-Medium.ttf) format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:Gilroy;src:url(fonts/Gilroy-Bold.ttf) format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:Gilroy;src:url(fonts/Gilroy-Heavy.ttf) format('truetype');font-weight:800;font-display:swap}
 :root{color-scheme:light;--y:#FFE500;--p:#FF2D87;--k:#000;--c:#FAF6EC;--w:#fff;--mute:#5E5A52}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -20,8 +20,8 @@ h3{font-size:22px;line-height:1.15;font-weight:700}
 .eb{font-size:14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--p);margin-bottom:12px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
 section{padding:clamp(64px,9vw,120px) 0}
-.lk{display:inline-flex;align-items:flex-start;line-height:1;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
-.lk svg{width:.56em;height:.56em;margin-top:.33em;margin-left:.062em;flex:none}
+.lk{display:inline-flex;align-items:baseline;line-height:1;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.lk svg{width:.56em;height:.56em;margin-left:.062em;flex:none;position:relative;top:.117em}
 .card{border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:10px}
 .grid{display:grid;gap:20px}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
@@ -446,6 +446,44 @@ input[type=range]{accent-color:var(--p);width:min(320px,100%);height:44px}
 #fim .ct{display:flex;flex-wrap:wrap;gap:12px;margin-top:48px}
 #fim .ct a{color:var(--k);background:var(--w);text-decoration:none;font-weight:700;font-size:18px;padding:12px 22px;border-radius:999px;min-height:44px;overflow-wrap:anywhere;transition:background .2s,color .2s}
 #fim .ct a:hover{background:var(--k);color:var(--y)}
+</style>
+<style>
+/* ===== Celular: mesma estrutura do computador, em tamanhos maiores ===== */
+@media(max-width:700px){
+ #topo{min-height:0;padding:40px 0 32px}
+ #topo .wrap{gap:28px}
+ #topo .big{font-size:21vw}
+ #topo .row{flex-wrap:nowrap;align-items:flex-end}
+ #topo .row p:first-child{font-size:17px;flex:none}
+ #topo .row p:last-child{font-size:13px;line-height:1.4;max-width:52%}
+ .card{padding:20px;border-radius:20px}
+ #paleta .sw{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:28px}
+ #paleta .chip{height:72px;border-radius:12px}
+ #paleta button{gap:4px}
+ #paleta button h3{font-size:12.5px;line-height:1.2}
+ #paleta .hex{font-size:10.5px}
+ #paleta small{display:none}
+ #tipo .w{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #tipo .w .card{padding:16px;gap:6px}
+ #tipo .w .s{font-size:24px}
+ #tipo .w p{font-size:12px;line-height:1.4}
+ #incorretos .g{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px}
+ #incorretos .card{min-height:120px;padding:14px 8px;gap:12px}
+ #incorretos .card .lk{font-size:25px}
+ #incorretos .no{font-size:10px;text-align:center}
+ #icgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:28px}
+ .ic{padding:14px 4px 10px;gap:8px;font-size:11.5px;border-radius:16px;text-align:center;line-height:1.2}
+ .ic svg{width:44px;height:44px}
+ .ic button{padding:4px 7px;font-size:10px;min-height:0}
+ #baixar .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .tile .pv{height:92px}
+ .tile .pv .lk{font-size:27px}
+ .tile .pv svg.pp{width:64px;height:64px}
+ .tile .pv img{height:70px!important}
+ #topo .row p:last-child{font-size:14px}
+ .tile b{font-size:13px;padding:10px 10px 2px}
+ .tile small{font-size:11px;padding:0 10px 10px}
+}
 </style>
 <footer id="fim"><div class="wrap">
 <p class="eb" style="color:var(--k)">Marreko</p>
